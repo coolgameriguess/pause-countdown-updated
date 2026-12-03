@@ -32,7 +32,7 @@ class $modify(MyPauseLayer, PauseLayer) {
             #else
             return;
             #endif
-        } else if (!std::filesystem::exists(soundName)) return;
+        } else if (!soundName.exists()) return;
 
         auto system = FMODAudioEngine::get()->m_system;
         FMOD::Channel* channel;
@@ -54,7 +54,7 @@ class $modify(MyPauseLayer, PauseLayer) {
                 isCountingDown = false;
                 lastDisplayedTime = -1;
                 if (Mod::get()->getSettingValue<bool>("enable-sound") && Mod::get()->getSettingValue<bool>("enable-play-sound")) {
-                    MyPauseLayer::playSound(Mod::get()->getSettingValue<std::filesystem::path>("resume-sound").string(), true);
+                    MyPauseLayer::playSound(Mod::get()->getSettingValue<asp::fs::Path>("resume-sound").string(), true);
                 }
                 return PauseLayer::onResume(nullptr);
             }
@@ -112,7 +112,7 @@ class $modify(MyPauseLayer, PauseLayer) {
             if (Mod::get()->getSettingValue<bool>("enable-sound") && displayTime != lastDisplayedTime) {
                 log::info("Triggering countdown sound for: {}", displayTime);
                 // original sound: "counter003.ogg"
-                MyPauseLayer::playSound(Mod::get()->getSettingValue<std::filesystem::path>("counter-sound").string(), false);
+                MyPauseLayer::playSound(Mod::get()->getSettingValue<asp::fs::Path>("counter-sound").string(), false);
                 lastDisplayedTime = displayTime;
             }
         }

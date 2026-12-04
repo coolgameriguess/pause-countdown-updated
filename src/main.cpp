@@ -23,7 +23,7 @@ class $modify(MyPauseLayer, PauseLayer) {
         CCLabelBMFont* countdownLabel = nullptr;
     };
 
-    void playSound(asp::fs:Path soundName, const bool isResume) {
+    void playSound(asp::fs::Path soundName, const bool isResume) {
         if (!Mod::get()->getSettingValue<bool>("enabled")) return;
         if (soundName.empty()) {
             #ifdef GEODE_IS_MOBILE
